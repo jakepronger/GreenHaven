@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" build-on-make="true" name="GreenHaven:jar">
+    <output-path>$USER_HOME$/Desktop</output-path>
+    <root id="archive" name="GreenHaven.jar">
+      <element id="module-output" name="GreenHaven" />
+    </root>
+  </artifact>
+</component>

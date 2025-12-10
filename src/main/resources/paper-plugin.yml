@@ -1,5 +1,28 @@
 name: GreenHaven
 version: '1.0.0'
 main: xyz.greenhavensmp.GreenHavenPlugin
+author: jakepronger
 api-version: '1.21'
 dependencies: []
+commands:
+  home:
+    description: s
+  sethome:
+    description: s
+  setspawn:
+    description: s
+  spawn:
+    description: s
+  discord:
+    description: s
+  enddate:
+    description: s
+  publicwarp:
+    aliases: pwarp
+    description: s
+  store:
+    description: store
+  vanish:
+    description: s
+  rules:
+    description: rules of server
