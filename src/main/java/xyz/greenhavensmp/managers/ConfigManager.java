@@ -3,7 +3,6 @@ package xyz.greenhavensmp.managers;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import xyz.greenhavensmp.GreenHavenPlugin;
-import xyz.greenhavensmp.commands.lib.ConfigHelper;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
@@ -32,10 +31,16 @@ public class ConfigManager {
 
         // dynamically load config and set all value pairs in ahasmap
         ConfigurationSection cs = config.getConfigurationSection("");
-        if (cs == null)
-            return;
-        for (String key : cs.getKeys()) {
-            
+        if (cs == null) return;
+
+        for (String key : cs.getKeys(false)) {
+            Object value = cs.get(key);
+            String fullPath = path.isEmpty() ? key : path + "." + key;
+            if (value instanceof ConfigurationSection) {
+                this.accept((ConfigurationSection) value, fullPath);
+            } else {
+                values.put(fullPath, value);
+            }
         }
     }
 
