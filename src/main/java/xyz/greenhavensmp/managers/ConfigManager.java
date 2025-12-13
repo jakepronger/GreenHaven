@@ -1,167 +1,66 @@
 package xyz.greenhavensmp.managers;
 
-import net.kyori.adventure.text.TextComponent;
-import org.bukkit.Sound;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.FileConfiguration;
 import xyz.greenhavensmp.GreenHavenPlugin;
-import xyz.greenhavensmp.commands.lib.Text;
+import xyz.greenhavensmp.commands.lib.ConfigHelper;
+
+import javax.annotation.Nullable;
+import java.util.HashMap;
 
 public class ConfigManager {
 
     private final GreenHavenPlugin plugin;
+    private final FileConfiguration config;
+    private final HashMap<String, Object> values;
 
     public ConfigManager(GreenHavenPlugin plugin) {
         this.plugin = plugin;
+        this.config = plugin.getConfig();
+        values = new HashMap<>();
+        load();
     }
 
     /**
-     * Saves config if not present and reloads it
+     * Loads config.yml and variables into memory
      */
-    public void load() {
+    private void load() {
+
         plugin.saveDefaultConfig();
         plugin.reloadConfig();
+
+
+        // dynamically load config and set all value pairs in ahasmap
+        ConfigurationSection cs = config.getConfigurationSection("");
+        if (cs == null)
+            return;
+        for (String key : cs.getKeys()) {
+
+        }
     }
 
-    /**
-     * Write config changes to disk
-     */
-    public void save() {
-        plugin.saveConfig();
+    // load specific path?
+    private void loadPath(String path) {
+
     }
 
-    /**
-     * Sets a value in the plugin config at the specified path.
-     * Does NOT save the config automatically.
-     *
-     * @param path The config path to set
-     * @param value The value to set (can be String, Integer, Boolean, etc.)
-     */
-    public void set(String path, Object value) {
-        plugin.getConfig().set(path, value);
-    }
-
-    /**
-     * Retrieves string from the config if found, else returns default value
-     * @param path in config
-     * @param def is returned if value isn't found
-     * @return string
-     */
-    public String getString(String path, String def) {
-
-        String value = plugin.getConfig().getString(path);
+    @Nullable
+    public <T> T getValue(String path, Class<T> type) {
+        Object value = values.get(path);
 
         if (value == null) {
-            plugin.getLogger().warning("&cError getting string using path: " + path);
-            plugin.getLogger().info("&cUsing default: " + def);
-            return def;
+            // attempt to try load it from config
+            loadPath(path);
         }
 
-        return value;
-    }
-
-    /**
-     * Retrieves string from the config if found, then formats it, else returns default value
-     * @param path in config
-     * @param def is returned if value isn't found
-     * @return net.kyori.adventure.text.TextComponent
-     */
-    public TextComponent getStringComponent(String path, String def) {
-
-        String value = plugin.getConfig().getString(path);
-
-        if (value == null) {
-            plugin.getLogger().warning("&cError getting string using path: " + path);
-            plugin.getLogger().info("&cUsing default: " + def);
-            return Text.formatToComponent(def);
+        if (type.isInstance(value)) {
+            return type.cast(value);
         }
 
-        return Text.formatToComponent(value);
-    }
+        log.warning("&cError getting string using path: " + path);
+        log.info("&cUsing default: " + def);
 
-
-    /**
-     * Retrieves object from the config if found, else returns default value
-     * @param path in config
-     * @param def is returned if value isn't found
-     * @return object
-     */
-    public Object get(String path, Object def) {
-
-        Object value = plugin.getConfig().get(path);
-
-        if (value == null) {
-            plugin.getLogger().warning("&cError getting object using path: " + path);
-            plugin.getLogger().info("&cUsing default: " + def);
-            if (def instanceof String) return Text.format(def.toString());
-            return def;
-        }
-
-        if (value instanceof String) {
-            return Text.format(value.toString());
-        }
-
-        return value;
-    }
-
-    /**
-     * Retrieves double from the config if found, else returns default value
-     * @param path in config
-     * @param def is returned if value isn't found
-     * @return double
-     */
-    public double getDouble(String path, double def) {
-
-        if (get(path, null) == null) {
-            plugin.getLogger().warning("&cError getting double using path: " + path);
-            plugin.getLogger().info("&cUsing default: " + def);
-            return def;
-        }
-
-        return plugin.getConfig().getDouble(path, def);
-    }
-
-    /**
-     * Retrieves int from the config if found, else returns default value
-     * @param path in config
-     * @param def is returned if value isn't found
-     * @return int
-     */
-    public int getInt(String path, int def) {
-
-        if (get(path, null) == null) {
-            plugin.getLogger().warning("&cError getting int using path: " + path);
-            plugin.getLogger().info("&cUsing default: " + def);
-            return def;
-        }
-
-        return plugin.getConfig().getInt(path, def);
-    }
-
-    /**
-     * Retrieves parsed sound from the config if found, else returns default value
-     * @param path in config
-     * @param def is returned if value isn't found
-     * @return sound
-     */
-    public Sound getSound(String path, Sound def) {
-
-        try {
-            return Sound.valueOf(getString(path, def.name()).toUpperCase());
-        } catch (Exception e) {
-            plugin.getLogger().warning("&cError getting sound: " + e.getMessage());
-        }
-
-        plugin.getLogger().info("&cUsing default: " + def.name());
-        return def;
-    }
-
-    /**
-     * Retrieves boolean from the config if found, else returns default value
-     * @param path in config
-     * @param def is returned if value isn't found
-     * @return boolean
-     */
-    public boolean getBoolean(String path, boolean def) {
-        return plugin.getConfig().getBoolean(path, def);
+        return null; // or throw exception
     }
 
 }

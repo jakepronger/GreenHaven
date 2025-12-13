@@ -1,16 +1,41 @@
 package xyz.greenhavensmp.commands;
 
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.tree.LiteralCommandNode;
+import io.papermc.paper.command.brigadier.CommandSourceStack;
+import io.papermc.paper.command.brigadier.Commands;
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
+import lombok.experimental.ExtensionMethod;
 import org.bukkit.entity.Player;
-import xyz.greenhavensmp.commands.lib.command.CommandInfo;
-import xyz.greenhavensmp.commands.lib.command.PluginCommand;
-import xyz.greenhavensmp.commands.lib.Text;
+import xyz.greenhavensmp.GreenHavenPlugin;
+import xyz.greenhavensmp.commands.brigadier_commands.GreenHavenCommand;
+import xyz.greenhavensmp.commands.lib.MessageHelper;
 
-@CommandInfo(name = "discord", requiresPlayer = true)
-public class DiscordCommand extends PluginCommand {
+@ExtensionMethod(MessageHelper.class)
+public class DiscordCommand implements GreenHavenCommand {
+
+    public static LiteralCommandNode<CommandSourceStack> createCommand(final String commandName) {
+        return Commands.literal(commandName)
+                .executes(ctx -> {
+                    if (ctx.getSource().getSender() instanceof Player player) {
+                        // send cilckable link
+                        player.
+                    } else {
+                        // send text
+                    }
+                    return Command.SINGLE_SUCCESS;
+                })
+                .build();
+    }
 
     @Override
-    public void execute(Player p, String label, String[] args) {
-        p.sendMessage(Text.format("&a&lDISCORD: &fhttps://discord.greenhavensmp.xyz"));
+    public void register() {
+        GreenHavenPlugin.getInstance().getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS,
+                commands ->
+                        commands.registrar().register(
+                                createCommand("discord"),
+                                "Sends the discord link to the player.")
+        );
     }
 
 }

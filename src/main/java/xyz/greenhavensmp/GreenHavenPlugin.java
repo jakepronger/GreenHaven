@@ -1,47 +1,63 @@
 package xyz.greenhavensmp;
 
+import lombok.Getter;
 import org.bukkit.Bukkit;
-import org.bukkit.command.PluginCommand;
-import org.bukkit.command.TabCompleter;
-import org.bukkit.plugin.PluginManager;
+import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
-import xyz.greenhavensmp.listeners.EndListener;
+import xyz.greenhavensmp.commands.brigadier_commands.GreenHavenCommand;
+import xyz.greenhavensmp.commands.lib.PackageScanner;
+import xyz.greenhavensmp.managers.ConfigManager;
+
+import java.util.List;
 
 public class GreenHavenPlugin extends JavaPlugin {
 
-    public GreenHavenPlugin plugin;
+    @Getter
+    private static GreenHavenPlugin instance;
+
+    @Getter
+    private static ConfigManager configManager;
 
     @Override
     public void onEnable() {
-        plugin = this;
-        Bukkit.getConsoleSender().sendMessage("&aTESTING ON ENABLE");
+        instance = this;
+        configManager = new ConfigManager(instance);
+        try {
+            registerCommands();
+            registerEvents();
+        } catch (ReflectiveOperationException e) {
+            getLogger().severe("Failed to load commands or events.");
+            throw new RuntimeException(e);
+        }
+        getLogger().info("&aEnabled");
     }
 
     @Override
     public void onDisable() {
-        Bukkit.getConsoleSender().sendMessage("&cTESTING ON DISABLE");
+        getLogger().info("&cDisabled");
     }
 
-    private void registerEvents() {
-        PluginManager pm = plugin.getServer().getPluginManager();
-        pm.registerEvents(new EndListener(), plugin);
+    private void registerCommands() throws ReflectiveOperationException {
+        List<Class<?>> classes = PackageScanner.scanPackage("xyz.greenhavensmp.commands");
+
+        for (Class<?> clazz : classes) {
+            if (!GreenHavenCommand.class.isAssignableFrom(clazz) || GreenHavenCommand.class.equals(clazz))
+                continue;
+
+            GreenHavenCommand command = (GreenHavenCommand) clazz.getConstructor().newInstance();
+            command.register();
+        }
     }
 
-    private void registerCommands() {
+    private void registerEvents() throws ReflectiveOperationException {
+        List<Class<?>> classes = PackageScanner.scanPackage("xyz.greenhavensmp.listeners");
 
-    }
+        for (Class<?> clazz : classes) {
+            if (!Listener.class.isAssignableFrom(clazz))
+                continue;
 
-    public boolean registerCommand(PluginCommand pluginCommand, TabCompleter tabCompleter) {
-
-        //PluginCommand command = lib.plugin.getCommand(pluginCommand.getCommandInfo().name());
-        //if (command == null) {
-        //    lib.getLogger().error("&cFailed to register command: " + pluginCommand.getCommandInfo().name());
-        //    return false;
-        //}
-
-        //command.setExecutor(pluginCommand);
-        //command.setTabCompleter(tabCompleter);
-
-        return true;
+            final Listener listener = (Listener) clazz.getConstructor().newInstance();
+            Bukkit.getPluginManager().registerEvents(listener, this);
+        }
     }
 }

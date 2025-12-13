@@ -13,11 +13,6 @@ import java.util.concurrent.CompletableFuture;
 
 public class SpawnManager {
 
-    //private final JavaPlugin plugin;
-
-    //private final Config config;
-    //private final Logger logger;
-
     private boolean ON_REJOIN;
     private boolean CORRECT_LOCATION;
 
