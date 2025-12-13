@@ -1,4 +1,4 @@
-package xyz.greenhavensmp.commands.lib;
+package xyz.greenhavensmp.lib;
 
 import net.kyori.adventure.text.format.TextColor;
 

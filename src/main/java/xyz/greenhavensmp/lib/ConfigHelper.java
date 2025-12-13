@@ -1,6 +1,5 @@
-package xyz.greenhavensmp.commands.lib;
+package xyz.greenhavensmp.lib;
 
-import net.kyori.adventure.text.TextComponent;
 import org.bukkit.configuration.file.FileConfiguration;
 import xyz.greenhavensmp.GreenHavenPlugin;
 

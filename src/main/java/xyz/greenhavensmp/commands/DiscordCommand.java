@@ -9,7 +9,7 @@ import lombok.experimental.ExtensionMethod;
 import org.bukkit.entity.Player;
 import xyz.greenhavensmp.GreenHavenPlugin;
 import xyz.greenhavensmp.commands.brigadier_commands.GreenHavenCommand;
-import xyz.greenhavensmp.commands.lib.MessageHelper;
+import xyz.greenhavensmp.lib.MessageHelper;
 
 @ExtensionMethod(MessageHelper.class)
 public class DiscordCommand implements GreenHavenCommand {
@@ -18,8 +18,8 @@ public class DiscordCommand implements GreenHavenCommand {
         return Commands.literal(commandName)
                 .executes(ctx -> {
                     if (ctx.getSource().getSender() instanceof Player player) {
-                        // send cilckable link
-                        player.
+                        // send clickable link
+                        ctx.getSource().getSender().sendMessage();
                     } else {
                         // send text
                     }

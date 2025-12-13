@@ -1,4 +1,4 @@
-package xyz.greenhavensmp.commands.lib;
+package xyz.greenhavensmp.lib;
 
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitTask;

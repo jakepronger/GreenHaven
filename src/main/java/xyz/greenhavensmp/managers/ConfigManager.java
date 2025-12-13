@@ -6,15 +6,18 @@ import xyz.greenhavensmp.GreenHavenPlugin;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
+import java.util.logging.Logger;
 
 public class ConfigManager {
 
     private final GreenHavenPlugin plugin;
+    private final Logger log;
     private final FileConfiguration config;
     private final HashMap<String, Object> values;
 
     public ConfigManager(GreenHavenPlugin plugin) {
         this.plugin = plugin;
+        this.log = plugin.getLogger();
         this.config = plugin.getConfig();
         values = new HashMap<>();
         load();
@@ -63,9 +66,7 @@ public class ConfigManager {
         }
 
         log.warning("&cError getting string using path: " + path);
-        log.info("&cUsing default: " + def);
-
-        return null; // or throw exception
+        return null;
     }
 
 }

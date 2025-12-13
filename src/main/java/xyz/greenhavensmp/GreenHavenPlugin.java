@@ -5,7 +5,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
 import xyz.greenhavensmp.commands.brigadier_commands.GreenHavenCommand;
-import xyz.greenhavensmp.commands.lib.PackageScanner;
+import xyz.greenhavensmp.lib.PackageScanner;
 import xyz.greenhavensmp.managers.ConfigManager;
 
 import java.util.List;
@@ -16,7 +16,7 @@ public class GreenHavenPlugin extends JavaPlugin {
     private static GreenHavenPlugin instance;
 
     @Getter
-    private static ConfigManager configManager;
+    private ConfigManager configManager;
 
     @Override
     public void onEnable() {
